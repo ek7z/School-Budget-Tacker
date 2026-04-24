@@ -1,0 +1,111 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color: #0f172a;
+  background: #f8fafc;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+input,
+textarea,
+button {
+  font: inherit;
+}
+
+@layer components {
+  .field-label {
+    @apply block text-[11px] font-semibold tracking-normal text-slate-800;
+  }
+
+  .field-input {
+    @apply mt-1 h-8 w-full rounded-md border border-slate-300 bg-white px-2.5 text-xs text-slate-950 outline-none transition placeholder:text-slate-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-100;
+  }
+
+  .numeric-input {
+    @apply h-9 w-24 rounded-md border border-slate-300 bg-white px-2 text-right text-sm tabular-nums text-slate-950 outline-none transition focus:border-blue-600 focus:ring-2 focus:ring-blue-100;
+  }
+
+  .icon-button {
+    @apply inline-flex h-8 w-8 items-center justify-center rounded-md border border-slate-300 bg-white text-slate-700 transition hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-100;
+  }
+
+  .panel {
+    @apply rounded-xl border border-slate-200 bg-white shadow-sm;
+  }
+
+  .section-title {
+    @apply text-lg font-semibold text-slate-950;
+  }
+
+  .ui-card {
+    @apply rounded-lg border border-slate-200 bg-white shadow-[0_8px_24px_-22px_rgba(15,23,42,0.55)];
+  }
+
+  .ui-card-header {
+    @apply border-b border-slate-200 px-3.5 py-2.5;
+  }
+
+  .ui-card-title {
+    @apply text-sm font-semibold text-slate-950;
+  }
+
+  .btn-primary {
+    @apply inline-flex h-8 items-center justify-center gap-1.5 rounded-md bg-blue-700 px-3 text-xs font-semibold text-white transition hover:bg-blue-800 focus:outline-none focus:ring-2 focus:ring-blue-200;
+  }
+
+  .btn-secondary {
+    @apply inline-flex h-8 items-center justify-center gap-1.5 rounded-md border border-blue-300 bg-white px-3 text-xs font-semibold text-blue-700 transition hover:bg-blue-50 focus:outline-none focus:ring-2 focus:ring-blue-100;
+  }
+}
+
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 10mm;
+  }
+
+  body {
+    background: #ffffff !important;
+  }
+
+  .app-sidebar,
+  .app-topbar,
+  .print-hidden {
+    display: none !important;
+  }
+
+  .app-main {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+
+  .report-page {
+    color: #0f172a !important;
+  }
+
+  .print-card,
+  .ui-card {
+    break-inside: avoid;
+    border-color: #cbd5e1 !important;
+    box-shadow: none !important;
+  }
+
+  table {
+    break-inside: auto;
+  }
+
+  tr {
+    break-inside: avoid;
+    break-after: auto;
+  }
+}
